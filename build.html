@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build — LOBCLAW LABS</title>
+<meta name="description" content="Build any AI in 60 seconds. Describe it, we build it. Free, forever.">
+
+<!-- Favicons -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0E1A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A;
+    --bg-2: #111728;
+    --bg-3: #0D1220;
+    --bg-card: #141B2E;
+    --primary: #FF4D6D;
+    --primary-dark: #B8334F;
+    --primary-light: #FF8FA3;
+    --accent: #00F0FF;
+    --highlight: #FFE156;
+    --text: #E8ECF5;
+    --text-dim: #7A8499;
+    --text-mid: #A8B0C0;
+    --border: #1F2538;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  body { line-height: 1.6; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ::selection { background: var(--primary); color: var(--bg); }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 32px;
+    background: rgba(10, 14, 26, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-left { display: flex; gap: 20px; align-items: center; }
+  .nav-brand { color: var(--primary); font-size: 11px; }
+  .nav-brand:hover { color: var(--primary-light); }
+  .nav-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  nav a:hover { color: var(--primary); }
+
+  .ca-pill {
+    display: inline-flex; align-items: center;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ca-pill .ca-label {
+    background: var(--accent); color: var(--bg);
+    padding: 7px 9px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .ca-pill .ca-val {
+    padding: 7px 10px;
+    color: var(--text);
+    font-size: 10px;
+    cursor: pointer;
+    transition: color 0.15s;
+    user-select: all;
+  }
+  .ca-pill .ca-val:hover { color: var(--primary); }
+  .ca-pill .ca-val.copied { color: var(--accent); }
+
+  .pumpfun-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: var(--bg);
+    padding: 7px 11px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .pumpfun-btn:hover { transform: translateY(-2px); background: var(--primary-light); color: var(--bg); }
+
+  /* ============ MAIN CONTENT ============ */
+  .build-wrap {
+    padding: 90px 24px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .build-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .build-eyebrow {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    padding: 6px 10px;
+    border: 1px solid var(--accent);
+  }
+  .build-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(24px, 4vw, 48px);
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .build-title .accent { color: var(--primary); }
+  .build-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ============ TYPE SELECTOR ============ */
+  .type-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .type-btn {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    padding: 14px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--text);
+    letter-spacing: 1px;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .type-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .type-btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--bg);
+  }
+  .type-btn .icon {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  /* ============ BUILDER GRID ============ */
+  .builder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  /* LEFT: input panel */
+  .input-panel {
+    background: var(--bg-card);
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .panel-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-bar .lt {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .live-pill {
+    background: var(--highlight); color: var(--bg);
+    padding: 4px 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .live-pill .dot {
+    width: 5px; height: 5px;
+    background: var(--bg);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .field-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .field-label .required { color: var(--primary); }
+
+  .ai-textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 24px;
+  }
+  .ai-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .ai-textarea::placeholder { color: var(--text-dim); }
+
+  .examples-row {
+    margin-bottom: 24px;
+  }
+  .examples-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .example-pill {
+    display: inline-block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    padding: 6px 10px;
+    font-size: 11px;
+    margin: 0 4px 6px 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .example-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Personality settings */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .setting-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 100%;
+  }
+  .setting-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .generate-btn {
+    width: 100%;
+    background: var(--primary);
+    color: var(--bg);
+    padding: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    transition: transform 0.15s, background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .generate-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--primary-light);
+  }
+  .generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .generate-btn .arrow { color: var(--bg); }
+
+  /* RIGHT: output panel */
+  .output-panel {
+    background: var(--bg-card);
+    padding: 24px;
+    border: 1px solid var(--border);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Initial empty state */
+  .output-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .output-empty .lobster-emoji {
+    font-size: 64px;
+    margin-bottom: 24px;
+    opacity: 0.4;
+    animation: bob 3s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .output-empty h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .output-empty p {
+    font-size: 13px;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+
+  /* Generating state */
+  .output-generating {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    padding: 8px;
+  }
+  .gen-step {
+    padding: 14px;
+    border-left: 3px solid var(--border);
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--bg);
+    transition: all 0.3s;
+  }
+  .gen-step.active {
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+  .gen-step.done {
+    border-left-color: var(--highlight);
+    color: var(--text);
+  }
+  .gen-step .check { display: none; color: var(--highlight); }
+  .gen-step.done .check { display: inline; }
+  .gen-step.done .spinner { display: none; }
+  .spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Done state - AI preview */
+  .output-done {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+  }
+  .done-banner {
+    background: var(--highlight);
+    color: var(--bg);
+    padding: 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .ai-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .ai-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .ai-card-icon {
+    width: 48px; height: 48px;
+    background: var(--primary);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .ai-card-meta { flex: 1; }
+  .ai-card-meta .name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .ai-card-meta .type {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--accent);
+    letter-spacing: 1.5px;
+  }
+  .ai-card-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .ai-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ai-card-tag {
+    background: var(--bg-2);
+    color: var(--text-dim);
+    padding: 4px 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* Action buttons */
+  .actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .action-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .action-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .action-btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .action-btn.primary:hover {
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  /* ============ WAITLIST CTA ============ */
+  .waitlist-cta {
+    margin-top: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    text-align: center;
+  }
+  .waitlist-cta h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .waitlist-cta p {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+
+  #waitlistForm {
+    display: flex;
+    gap: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  #waitlistForm input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  #waitlistForm input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  #waitlistForm button {
+    background: var(--primary);
+    color: var(--bg);
+    padding: 12px 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: transform 0.15s;
+    cursor: pointer;
+  }
+  #waitlistForm button:hover { transform: translateY(-2px); }
+  #waitlistForm button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  /* honeypot field - hidden from real users */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  #waitlistStatus {
+    margin-top: 16px;
+    font-size: 13px;
+    min-height: 20px;
+  }
+  .waitlist-counter {
+    margin-top: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+  }
+  .waitlist-counter span { color: var(--accent); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg-3);
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+  footer a { margin: 0 8px; }
+  footer a:hover { color: var(--primary); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .builder-grid { grid-template-columns: 1fr; }
+    .type-selector { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 12px 16px; }
+    .nav-left { gap: 14px; }
+    .build-wrap { padding: 80px 16px 40px; }
+  }
+  @media (max-width: 600px) {
+    .nav-right .ca-pill .ca-val { font-size: 9px; padding: 7px 8px; }
+    .nav-right .pumpfun-btn { font-size: 7px; padding: 7px 9px; }
+    .nav-left a:not(.nav-brand) { display: none; }
+    .actions-grid { grid-template-columns: 1fr; }
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-brand">L<span style="color:var(--primary-light)">O</span>BCLAW</a>
+    <a href="/">HOME</a>
+    <a href="/whitepaper.html">WHITEPAPER</a>
+    <a href="/docs.html">DOCS</a>
+  </div>
+  <div class="nav-right">
+    <span class="ca-pill">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="navCA" data-ca data-copy-ca>TBA</span>
+    </span>
+    <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="pumpfun-btn">
+      <span>▸</span> PUMP.FUN
+    </a>
+  </div>
+</nav>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="build-wrap">
+
+  <!-- Header -->
+  <div class="build-header">
+    <span class="build-eyebrow">◆ AI BUILDER · BETA</span>
+    <h1 class="build-title">BUILD ANY AI<br><span class="accent">IN 60 SECONDS.</span></h1>
+    <p class="build-sub">Describe what you want. We assemble it. Free, forever.</p>
+  </div>
+
+  <!-- Type Selector -->
+  <div class="type-selector">
+    <button class="type-btn active" data-type="assistant">
+      <span class="icon">●</span>
+      AI Assistant
+    </button>
+    <button class="type-btn" data-type="agent">
+      <span class="icon">▶</span>
+      AI Agent
+    </button>
+    <button class="type-btn" data-type="tool">
+      <span class="icon">◆</span>
+      AI Tool
+    </button>
+    <button class="type-btn" data-type="workflow">
+      <span class="icon">▲</span>
+      AI Workflow
+    </button>
+  </div>
+
+  <!-- Builder Grid -->
+  <div class="builder-grid">
+
+    <!-- LEFT: Input Panel -->
+    <div class="input-panel">
+      <div class="panel-bar">
+        <span class="lt">◆ LOBCLAW › BUILD</span>
+        <span class="live-pill"><span class="dot"></span>READY</span>
+      </div>
+
+      <label class="field-label">DESCRIBE YOUR AI <span class="required">*</span></label>
+      <textarea id="aiDescription" class="ai-textarea" placeholder="Build me a research assistant that finds the latest design trends and emails me a daily summary..."></textarea>
+
+      <div class="examples-row">
+        <div class="examples-label">Try an example:</div>
+        <span class="example-pill" data-example="A chatbot that helps my Telegram community find Solana memecoin alpha">📊 Memecoin alpha bot</span>
+        <span class="example-pill" data-example="A research agent that scans Twitter for AI news every morning and sends a summary">🐦 Twitter research agent</span>
+        <span class="example-pill" data-example="A tool that translates English text to pirate-speak with proper grammar">🏴‍☠️ Pirate translator</span>
+        <span class="example-pill" data-example="A workflow that takes a YouTube link, transcribes it, summarizes, and posts to Notion">🎬 YouTube → Notion workflow</span>
+      </div>
+
+      <label class="field-label">PERSONALITY (optional)</label>
+      <div class="settings-grid">
+        <input type="text" class="setting-input" id="aiName" placeholder="Name (e.g., MoodBoardGPT)">
+        <input type="text" class="setting-input" id="aiTone" placeholder="Tone (e.g., friendly, expert)">
+      </div>
+
+      <button class="generate-btn" id="generateBtn">
+        <span>◆</span> GENERATE MY AI <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <!-- RIGHT: Output Panel -->
+    <div class="output-panel">
+
+      <!-- Empty state -->
+      <div class="output-empty" id="outputEmpty">
+        <div class="lobster-emoji">🦞</div>
+        <h3>WAITING FOR INPUT</h3>
+        <p>Describe what you want to build on the left, then click <b style="color:var(--primary);">GENERATE</b> to see the magic.</p>
+      </div>
+
+      <!-- Generating state -->
+      <div class="output-generating" id="outputGenerating">
+        <div class="panel-bar">
+          <span class="lt">◆ GENERATING</span>
+          <span class="live-pill" style="background:var(--accent);"><span class="dot"></span>BUILDING</span>
+        </div>
+        <div class="gen-step" data-step="1"><span class="spinner"></span><span class="check">✓ </span>Parsing your description...</div>
+        <div class="gen-step" data-step="2"><span class="spinner"></span><span class="check">✓ </span>Selecting the right AI model...</div>
+        <div class="gen-step" data-step="3"><span class="spinner"></span><span class="check">✓ </span>Generating system prompt...</div>
+        <div class="gen-step" data-step="4"><span class="spinner"></span><span class="check">✓ </span>Configuring tools & integrations...</div>
+        <div class="gen-step" data-step="5"><span class="spinner"></span><span class="check">✓ </span>Deploying to Solana edge network...</div>
+      </div>
+
+      <!-- Done state -->
+      <div class="output-done" id="outputDone">
+        <div class="done-banner">★ YOUR AI IS LIVE</div>
+
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon">🦞</div>
+            <div class="ai-card-meta">
+              <div class="name" id="resultName">YourAI</div>
+              <div class="type" id="resultType">AI ASSISTANT</div>
+            </div>
+          </div>
+          <div class="ai-card-desc" id="resultDesc">
+            Your AI is configured and ready to use.
+          </div>
+          <div class="ai-card-tags" id="resultTags">
+            <span class="ai-card-tag">FREE</span>
+            <span class="ai-card-tag">DEPLOYED</span>
+            <span class="ai-card-tag">SHAREABLE</span>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <button class="action-btn primary" onclick="alert('Coming soon — full builder launches post-$CLOB token. Join waitlist below!')">⚡ TRY IT NOW</button>
+          <button class="action-btn" onclick="alert('Coming soon — full builder launches post-$CLOB token. Join waitlist below!')">⧉ COPY LINK</button>
+          <button class="action-btn" onclick="alert('Coming soon — full builder launches post-$CLOB token. Join waitlist below!')">⊕ EMBED</button>
+          <button class="action-btn" onclick="resetBuilder()">↺ BUILD ANOTHER</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Waitlist CTA -->
+  <div class="waitlist-cta">
+    <h3>🦞 GET EARLY ACCESS</h3>
+    <p>The full builder launches with $CLOB on May 5, 2026. Drop your email — we'll send you the dashboard link the moment it goes live.</p>
+    <form id="waitlistForm">
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <input type="text" name="wallet" placeholder="Solana wallet (optional)">
+      <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="source" value="build">
+      <button type="submit">JOIN WAITLIST →</button>
+    </form>
+    <div id="waitlistStatus"></div>
+    <div class="waitlist-counter">
+      <span data-stat="waitlist-count">0</span> BUILDERS ALREADY ON THE LIST
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2026 LOBCLAW LABS · 
+  <a href="/">HOME</a> · 
+  <a href="/whitepaper.html">WHITEPAPER</a> · 
+  <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a> · 
+  <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">TG</a>
+</footer>
+
+<script>
+  // ============ TYPE SELECTOR ============
+  const typeBtns = document.querySelectorAll('.type-btn');
+  let selectedType = 'assistant';
+  
+  // Read URL parameter to pre-select type
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlType = urlParams.get('type');
+  if (urlType) {
+    typeBtns.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.dataset.type === urlType) {
+        btn.classList.add('active');
+        selectedType = urlType;
+      }
+    });
+  }
+
+  typeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn.dataset.type;
+    });
+  });
+
+  // ============ EXAMPLE PILLS ============
+  document.querySelectorAll('.example-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const ta = document.getElementById('aiDescription');
+      ta.value = pill.dataset.example;
+      ta.focus();
+    });
+  });
+
+  // ============ GENERATE FLOW ============
+  const generateBtn = document.getElementById('generateBtn');
+  const empty = document.getElementById('outputEmpty');
+  const generating = document.getElementById('outputGenerating');
+  const done = document.getElementById('outputDone');
+
+  generateBtn.addEventListener('click', async () => {
+    const desc = document.getElementById('aiDescription').value.trim();
+    if (!desc) {
+      alert('Please describe your AI first 🦞');
+      return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.innerHTML = '<span>◆</span> GENERATING... <span class="arrow">⌛</span>';
+
+    // Show generating panel
+    empty.style.display = 'none';
+    done.style.display = 'none';
+    generating.style.display = 'flex';
+
+    // Reset all steps
+    document.querySelectorAll('.gen-step').forEach(s => {
+      s.classList.remove('active', 'done');
+    });
+
+    // Animate steps
+    const steps = document.querySelectorAll('.gen-step');
+    for (let i = 0; i < steps.length; i++) {
+      steps[i].classList.add('active');
+      await sleep(800 + Math.random() * 600);
+      steps[i].classList.remove('active');
+      steps[i].classList.add('done');
+    }
+
+    await sleep(400);
+
+    // Show result
+    showResult(desc);
+    generateBtn.disabled = false;
+    generateBtn.innerHTML = '<span>◆</span> GENERATE MY AI <span class="arrow">→</span>';
+  });
+
+  function showResult(desc) {
+    generating.style.display = 'none';
+    done.style.display = 'flex';
+
+    // Use user's name or generate one
+    const userName = document.getElementById('aiName').value.trim();
+    const userTone = document.getElementById('aiTone').value.trim();
+    const generatedName = userName || generateAIName(desc, selectedType);
+
+    document.getElementById('resultName').textContent = generatedName;
+    document.getElementById('resultType').textContent = `AI ${selectedType.toUpperCase()}`;
+    
+    let descText = desc.length > 180 ? desc.slice(0, 177) + '...' : desc;
+    if (userTone) descText += ` Tone: ${userTone}.`;
+    document.getElementById('resultDesc').textContent = descText;
+
+    // Generate tags based on type
+    const tagsByType = {
+      assistant: ['CHAT', 'PERSONALIZED', 'FREE FOREVER', 'NO CODE'],
+      agent: ['AUTONOMOUS', 'MULTI-STEP', 'FREE FOREVER', 'CRON-READY'],
+      tool: ['SINGLE-PURPOSE', 'INSTANT', 'FREE FOREVER', 'API-READY'],
+      workflow: ['CHAINED', 'AUTOMATED', 'FREE FOREVER', 'WEBHOOK'],
+    };
+    const tags = tagsByType[selectedType] || tagsByType.assistant;
+    document.getElementById('resultTags').innerHTML = tags
+      .map(t => `<span class="ai-card-tag">${t}</span>`).join('');
+
+    // Smooth scroll to output on mobile
+    if (window.innerWidth < 900) {
+      document.querySelector('.output-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function generateAIName(desc, type) {
+    // Extract a keyword from description
+    const words = desc.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+    const keyword = words[Math.floor(Math.random() * words.length)] || 'AI';
+    const cap = keyword.charAt(0).toUpperCase() + keyword.slice(1);
+    const suffixes = {
+      assistant: 'GPT',
+      agent: 'Bot',
+      tool: 'Kit',
+      workflow: 'Flow',
+    };
+    return cap + (suffixes[type] || 'AI');
+  }
+
+  function sleep(ms) {
+    return new Promise(r => setTimeout(r, ms));
+  }
+
+  function resetBuilder() {
+    document.getElementById('aiDescription').value = '';
+    document.getElementById('aiName').value = '';
+    document.getElementById('aiTone').value = '';
+    done.style.display = 'none';
+    generating.style.display = 'none';
+    empty.style.display = 'flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+<!-- Backend integration: CA sync, stats, waitlist form, copy buttons -->
+<script src="/lobclaw.js" defer></script>
+
+</body>
+</html>

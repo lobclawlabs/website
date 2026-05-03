@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — LOBCLAW LABS</title>
+<meta name="description" content="LOBCLAW LABS documentation — quickstart, builder guide, API, embeds, and SDK.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0E1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A; --bg-2: #111728; --bg-3: #0D1220; --bg-card: #141B2E;
+    --primary: #FF4D6D; --primary-light: #FF8FA3;
+    --accent: #00F0FF; --highlight: #FFE156;
+    --text: #E8ECF5; --text-dim: #7A8499; --text-mid: #A8B0C0;
+    --border: #1F2538;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--primary); color: var(--bg); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(10,14,26,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 1px; gap: 12px; flex-wrap: wrap; }
+  .nav-left, .nav-right { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .nav-brand { color: var(--primary); font-size: 11px; }
+  nav a:hover { color: var(--primary); }
+  .ca-pill { display: inline-flex; align-items: center; background: var(--bg-2); border: 1px solid var(--border); }
+  .ca-pill .ca-label { background: var(--accent); color: var(--bg); padding: 7px 9px; font-size: 8px; }
+  .ca-pill .ca-val { padding: 7px 10px; color: var(--text); font-size: 10px; cursor: pointer; user-select: all; }
+  .ca-pill .ca-val:hover { color: var(--primary); }
+  .ca-pill .ca-val.copied { color: var(--accent); }
+  .pumpfun-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: var(--bg); padding: 7px 11px; font-size: 8px; }
+  .pumpfun-btn:hover { background: var(--primary-light); }
+
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; padding: 90px 24px 60px; }
+
+  .sidebar { position: sticky; top: 80px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 12px; }
+  .sidebar-section { margin-bottom: 24px; }
+  .sidebar-title { font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--accent); letter-spacing: 1.5px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .sidebar-link { display: block; padding: 8px 0; font-size: 13px; color: var(--text-dim); transition: color 0.15s; border-left: 2px solid transparent; padding-left: 12px; margin-left: -12px; }
+  .sidebar-link:hover { color: var(--text); border-left-color: var(--border); }
+  .sidebar-link.active { color: var(--primary); border-left-color: var(--primary); }
+
+  .docs-content { max-width: 760px; }
+  .doc-section { margin-bottom: 64px; scroll-margin-top: 80px; }
+  .doc-eyebrow { font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--accent); letter-spacing: 2px; margin-bottom: 12px; }
+  h1.doc-title { font-family: 'Press Start 2P', monospace; font-size: clamp(28px, 4vw, 44px); color: var(--text); line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.5px; }
+  h1.doc-title .accent { color: var(--primary); }
+  .doc-lead { font-size: 16px; color: var(--text-dim); margin-bottom: 32px; line-height: 1.7; }
+  
+  h2.section-title { font-family: 'Press Start 2P', monospace; font-size: 16px; color: var(--primary); margin: 40px 0 16px; padding-bottom: 12px; border-bottom: 2px solid var(--border); letter-spacing: 0; }
+  h3.sub-title { font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--highlight); margin: 28px 0 12px; letter-spacing: 1px; }
+
+  .doc-content p { font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; color: var(--text); }
+  .doc-content ul, .doc-content ol { padding-left: 24px; margin-bottom: 20px; }
+  .doc-content li { font-size: 14.5px; line-height: 1.75; margin-bottom: 8px; }
+  .doc-content li::marker { color: var(--primary); }
+  .doc-content strong { color: var(--accent); }
+  .doc-content code { background: var(--bg-2); padding: 2px 6px; font-size: 12.5px; color: var(--highlight); border-radius: 2px; }
+  .doc-content a { color: var(--primary); border-bottom: 1px dashed var(--primary); }
+
+  pre { background: var(--bg-2); border-left: 3px solid var(--accent); padding: 16px 20px; overflow-x: auto; margin: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: var(--text); }
+  pre code { background: none; padding: 0; color: var(--text); }
+  .c-key { color: var(--primary); }
+  .c-str { color: var(--highlight); }
+  .c-com { color: var(--text-dim); }
+
+  .callout { background: var(--bg-card); border-left: 4px solid var(--accent); padding: 16px 20px; margin: 20px 0; }
+  .callout .callout-tag { font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--accent); letter-spacing: 1.5px; display: block; margin-bottom: 8px; }
+  .callout p { margin: 0; font-size: 13.5px; color: var(--text-mid); }
+  .callout.yellow { border-left-color: var(--highlight); }
+  .callout.yellow .callout-tag { color: var(--highlight); }
+  .callout.warn { border-left-color: var(--primary); }
+  .callout.warn .callout-tag { color: var(--primary); }
+
+  .docs-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .docs-table th { background: var(--bg-2); font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--highlight); letter-spacing: 1px; padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .docs-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .docs-table td code { font-size: 11.5px; }
+
+  footer { background: var(--bg-3); padding: 32px; border-top: 1px solid var(--border); text-align: center; font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--text-dim); letter-spacing: 1px; }
+  footer a { margin: 0 8px; }
+  footer a:hover { color: var(--primary); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding-top: 80px; }
+    .sidebar { position: static; max-height: none; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 12px; }
+    nav { padding: 12px 14px; }
+    .nav-left a:not(.nav-brand) { display: none; }
+    .nav-right .ca-pill .ca-val { font-size: 9px; padding: 7px 8px; }
+    .nav-right .pumpfun-btn { font-size: 7px; padding: 7px 9px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-brand">L<span style="color:var(--primary-light)">O</span>BCLAW</a>
+    <a href="/">HOME</a>
+    <a href="/build.html">BUILD</a>
+    <a href="/whitepaper.html">WHITEPAPER</a>
+    <a href="/faq.html">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <span class="ca-pill">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="navCA" data-ca data-copy-ca>TBA</span>
+    </span>
+    <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="pumpfun-btn">▸ PUMP.FUN</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">◆ GETTING STARTED</div>
+      <a href="#intro" class="sidebar-link">Introduction</a>
+      <a href="#quickstart" class="sidebar-link">Quickstart</a>
+      <a href="#concepts" class="sidebar-link">Core Concepts</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">◆ BUILDING</div>
+      <a href="#assistants" class="sidebar-link">AI Assistants</a>
+      <a href="#agents" class="sidebar-link">AI Agents</a>
+      <a href="#tools" class="sidebar-link">AI Tools</a>
+      <a href="#workflows" class="sidebar-link">AI Workflows</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">◆ DEPLOYMENT</div>
+      <a href="#sharing" class="sidebar-link">Sharing</a>
+      <a href="#embedding" class="sidebar-link">Embedding</a>
+      <a href="#api" class="sidebar-link">API Access</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">◆ TOKEN</div>
+      <a href="#clob" class="sidebar-link">$CLOB Token</a>
+      <a href="#governance" class="sidebar-link">Governance</a>
+    </div>
+  </aside>
+
+  <main class="docs-content doc-content">
+
+    <!-- INTRO -->
+    <section id="intro" class="doc-section">
+      <span class="doc-eyebrow">◆ DOCUMENTATION</span>
+      <h1 class="doc-title">LOBCLAW <span class="accent">DOCS.</span></h1>
+      <p class="doc-lead">Everything you need to build, deploy, and share AIs on LOBCLAW LABS. Free, forever.</p>
+
+      <div class="callout yellow">
+        <span class="callout-tag">◆ EARLY ACCESS</span>
+        <p>The full builder launches with $CLOB on May 5, 2026. These docs preview the platform — some features ship at launch, others over the first 6 months. Join the <a href="/build.html">waitlist</a> to get early access.</p>
+      </div>
+    </section>
+
+    <!-- QUICKSTART -->
+    <section id="quickstart" class="doc-section">
+      <h2 class="section-title">Quickstart</h2>
+      <p>Build your first AI in 60 seconds.</p>
+
+      <h3 class="sub-title">1. Sign in</h3>
+      <p>Go to <a href="/build.html">lobclawlabs.xyz/build</a> and sign in with email or connect your Solana wallet (Phantom, Solflare, Backpack). No password, no credit card.</p>
+
+      <h3 class="sub-title">2. Describe what you want</h3>
+      <p>One sentence is enough. Examples:</p>
+      <ul>
+        <li><code>"A research bot that scans Twitter for AI news every morning"</code></li>
+        <li><code>"A translator from English to formal Bahasa Indonesia"</code></li>
+        <li><code>"An agent that monitors my CoinGecko watchlist and alerts on 10% moves"</code></li>
+      </ul>
+
+      <h3 class="sub-title">3. Refine &amp; deploy</h3>
+      <p>Tweak personality, knowledge, and tools in the visual editor. Click <strong>Deploy</strong> — your AI is live in seconds with a shareable link.</p>
+    </section>
+
+    <!-- CONCEPTS -->
+    <section id="concepts" class="doc-section">
+      <h2 class="section-title">Core Concepts</h2>
+
+      <h3 class="sub-title">Build Modes</h3>
+      <p>LOBCLAW LABS supports four build modes. Pick the one that matches your goal:</p>
+
+      <table class="docs-table">
+        <thead>
+          <tr><th>Mode</th><th>Use For</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Assistant</strong></td><td>Conversational AI</td><td>Customer support bot</td></tr>
+          <tr><td><strong>Agent</strong></td><td>Autonomous tasks</td><td>Daily research summary</td></tr>
+          <tr><td><strong>Tool</strong></td><td>Single-purpose utility</td><td>Translator, summarizer</td></tr>
+          <tr><td><strong>Workflow</strong></td><td>Multi-step pipeline</td><td>Scrape → process → email</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Knowledge Sources</h3>
+      <p>Train your AI on your own data:</p>
+      <ul>
+        <li><strong>Documents</strong> — PDF, Markdown, TXT, DOCX</li>
+        <li><strong>Websites</strong> — paste a URL, we scrape and index</li>
+        <li><strong>RSS feeds</strong> — for agents that need fresh info</li>
+        <li><strong>Custom API</strong> — connect your own data source</li>
+      </ul>
+    </section>
+
+    <!-- ASSISTANTS -->
+    <section id="assistants" class="doc-section">
+      <h2 class="section-title">AI Assistants</h2>
+      <p>Conversational AIs with personality, knowledge, and voice. Best for chatbots, customer support, and personal helpers.</p>
+
+      <h3 class="sub-title">Configuration example</h3>
+      <pre><code><span class="c-com">// MoodBoardGPT — design assistant</span>
+{
+  <span class="c-key">"name"</span>: <span class="c-str">"MoodBoardGPT"</span>,
+  <span class="c-key">"type"</span>: <span class="c-str">"assistant"</span>,
+  <span class="c-key">"personality"</span>: <span class="c-str">"creative, friendly, design-savvy"</span>,
+  <span class="c-key">"knowledge"</span>: [<span class="c-str">"design-trends-2026.pdf"</span>],
+  <span class="c-key">"tools"</span>: [<span class="c-str">"web_search"</span>, <span class="c-str">"image_search"</span>]
+}</code></pre>
+    </section>
+
+    <!-- AGENTS -->
+    <section id="agents" class="doc-section">
+      <h2 class="section-title">AI Agents</h2>
+      <p>Autonomous systems that research, draft, and execute. Set a goal, the agent figures out the steps.</p>
+
+      <h3 class="sub-title">Triggers</h3>
+      <ul>
+        <li><strong>Schedule</strong> — cron-style (every hour, daily, weekly)</li>
+        <li><strong>Webhook</strong> — fire on external event</li>
+        <li><strong>Manual</strong> — run on demand</li>
+      </ul>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" class="doc-section">
+      <h2 class="section-title">AI Tools</h2>
+      <p>Single-purpose utilities. Best for one-job AIs you call from other apps.</p>
+      <p>Tools expose an HTTP API endpoint by default — you call them like any other API.</p>
+    </section>
+
+    <!-- WORKFLOWS -->
+    <section id="workflows" class="doc-section">
+      <h2 class="section-title">AI Workflows</h2>
+      <p>Chained pipelines that fetch, process, decide, and act. Best for automation that combines multiple AIs and external services.</p>
+
+      <h3 class="sub-title">Example workflow</h3>
+      <pre><code><span class="c-com">// YouTube → Notion summary pipeline</span>
+trigger:  url_submitted
+step_1:   fetch_youtube_transcript
+step_2:   summarize (model=mixtral)
+step_3:   extract_key_points
+step_4:   post_to_notion</code></pre>
+    </section>
+
+    <!-- SHARING -->
+    <section id="sharing" class="doc-section">
+      <h2 class="section-title">Sharing</h2>
+      <p>Every AI gets a public URL like <code>lobclawlabs.xyz/ai/your-ai-id</code>. Share it anywhere — Discord, Telegram, X, email.</p>
+      <p>You can also keep AIs private (only you can use them) or unlisted (link-only access).</p>
+    </section>
+
+    <!-- EMBEDDING -->
+    <section id="embedding" class="doc-section">
+      <h2 class="section-title">Embedding</h2>
+      <p>Embed any AI on your own site with a single iframe:</p>
+      <pre><code>&lt;iframe src=<span class="c-str">"https://lobclawlabs.xyz/embed/your-ai-id"</span>
+        width=<span class="c-str">"100%"</span> height=<span class="c-str">"600"</span>
+        frameborder=<span class="c-str">"0"</span>&gt;&lt;/iframe&gt;</code></pre>
+    </section>
+
+    <!-- API -->
+    <section id="api" class="doc-section">
+      <h2 class="section-title">API Access</h2>
+      <p>Each AI has an API endpoint you can call programmatically:</p>
+      <pre><code><span class="c-com">// POST request</span>
+fetch(<span class="c-str">'https://api.lobclawlabs.xyz/v1/your-ai-id/run'</span>, {
+  method: <span class="c-str">'POST'</span>,
+  headers: { <span class="c-str">'Authorization'</span>: <span class="c-str">'Bearer YOUR_KEY'</span> },
+  body: JSON.stringify({ <span class="c-key">input</span>: <span class="c-str">"Hello!"</span> })
+})</code></pre>
+
+      <div class="callout warn">
+        <span class="callout-tag">◆ COMING SOON</span>
+        <p>API access launches Week 2 post-token launch. SDK (Node, Python, Rust) launches Month 6.</p>
+      </div>
+    </section>
+
+    <!-- $CLOB -->
+    <section id="clob" class="doc-section">
+      <h2 class="section-title">$CLOB Token</h2>
+      <p>$CLOB is the community asset for LOBCLAW LABS. <strong>Holding $CLOB is never required to use the platform</strong> — every feature on the free tier stays free regardless.</p>
+      <p>For full tokenomics, see the <a href="/whitepaper.html">whitepaper</a>.</p>
+    </section>
+
+    <!-- GOVERNANCE -->
+    <section id="governance" class="doc-section">
+      <h2 class="section-title">Governance</h2>
+      <p>$CLOB holders vote on:</p>
+      <ul>
+        <li>New feature priorities</li>
+        <li>Model integrations (which models to add)</li>
+        <li>Treasury allocation</li>
+        <li>Protocol parameter changes</li>
+      </ul>
+      <p>Governance portal launches Month 2 post-launch. See <a href="/governance.html">governance overview</a> for details.</p>
+    </section>
+
+    <p style="text-align:center; margin-top: 60px; color: var(--text-dim);">
+      Need help? <a href="/faq.html" style="color: var(--primary);">Check the FAQ</a> or <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener" style="color: var(--primary);">join Telegram</a>.
+    </p>
+
+  </main>
+
+</div>
+
+<footer>
+  © 2026 LOBCLAW LABS · 
+  <a href="/">HOME</a> · 
+  <a href="/whitepaper.html">WHITEPAPER</a> · 
+  <a href="/faq.html">FAQ</a> · 
+  <a href="https://github.com/lobclawlabs" target="_blank" rel="noopener">GH</a> · 
+  <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a> · 
+  <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">TG</a>
+</footer>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const links = document.querySelectorAll('.sidebar-link');
+  const sections = document.querySelectorAll('.doc-section');
+  function setActive() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+
+<script src="/lobclaw.js" defer></script>
+</body>
+</html>

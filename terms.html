@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — LOBCLAW LABS</title>
+<meta name="description" content="LOBCLAW LABS Terms of Service — rules for using the platform, $CLOB token disclaimers, and your responsibilities.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0E1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A; --bg-2: #111728; --bg-3: #0D1220; --bg-card: #141B2E;
+    --primary: #FF4D6D; --primary-light: #FF8FA3;
+    --accent: #00F0FF; --highlight: #FFE156;
+    --text: #E8ECF5; --text-dim: #7A8499; --text-mid: #A8B0C0;
+    --border: #1F2538;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; line-height: 1.7; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--primary); color: var(--bg); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(10,14,26,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 1px; gap: 12px; flex-wrap: wrap; }
+  .nav-left, .nav-right { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .nav-brand { color: var(--primary); font-size: 11px; }
+  nav a:hover { color: var(--primary); }
+  .ca-pill { display: inline-flex; align-items: center; background: var(--bg-2); border: 1px solid var(--border); }
+  .ca-pill .ca-label { background: var(--accent); color: var(--bg); padding: 7px 9px; font-size: 8px; }
+  .ca-pill .ca-val { padding: 7px 10px; color: var(--text); font-size: 10px; cursor: pointer; user-select: all; }
+  .ca-pill .ca-val:hover { color: var(--primary); }
+  .ca-pill .ca-val.copied { color: var(--accent); }
+  .pumpfun-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: var(--bg); padding: 7px 11px; font-size: 8px; }
+  .pumpfun-btn:hover { background: var(--primary-light); }
+
+  .page-hero { padding: 110px 24px 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+  .page-eyebrow { display: inline-block; font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--accent); letter-spacing: 2px; margin-bottom: 16px; padding: 6px 10px; border: 1px solid var(--accent); }
+  .page-title { font-family: 'Press Start 2P', monospace; font-size: clamp(28px, 5vw, 48px); color: var(--text); line-height: 1.1; margin-bottom: 16px; letter-spacing: -1px; }
+  .page-title .accent { color: var(--primary); }
+  .page-meta { font-size: 12px; color: var(--text-dim); font-family: 'Press Start 2P', monospace; letter-spacing: 1px; }
+
+  .content { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+  h2.section-title { font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--primary); margin: 36px 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border); letter-spacing: 0; line-height: 1.4; }
+  .content p { font-size: 14.5px; line-height: 1.8; margin-bottom: 14px; color: var(--text); }
+  .content ul { padding-left: 24px; margin-bottom: 18px; }
+  .content li { font-size: 14.5px; line-height: 1.8; margin-bottom: 6px; }
+  .content li::marker { color: var(--primary); }
+  .content strong { color: var(--accent); }
+  .content a { color: var(--primary); border-bottom: 1px dashed var(--primary); }
+
+  .callout { background: var(--bg-card); border-left: 4px solid var(--primary); padding: 16px 20px; margin: 20px 0; }
+  .callout .callout-tag { font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--primary); letter-spacing: 1.5px; display: block; margin-bottom: 6px; }
+  .callout p { margin: 0; font-size: 13.5px; color: var(--text-mid); }
+  .callout.cyan { border-left-color: var(--accent); }
+  .callout.cyan .callout-tag { color: var(--accent); }
+  .callout.yellow { border-left-color: var(--highlight); }
+  .callout.yellow .callout-tag { color: var(--highlight); }
+
+  footer { background: var(--bg-3); padding: 32px; border-top: 1px solid var(--border); text-align: center; font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--text-dim); letter-spacing: 1px; }
+  footer a { margin: 0 8px; }
+  footer a:hover { color: var(--primary); }
+
+  @media (max-width: 700px) {
+    nav { padding: 12px 14px; }
+    .nav-left a:not(.nav-brand) { display: none; }
+    .nav-right .ca-pill .ca-val { font-size: 9px; padding: 7px 8px; }
+    .nav-right .pumpfun-btn { font-size: 7px; padding: 7px 9px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-brand">L<span style="color:var(--primary-light)">O</span>BCLAW</a>
+    <a href="/">HOME</a>
+    <a href="/build.html">BUILD</a>
+    <a href="/whitepaper.html">WHITEPAPER</a>
+    <a href="/docs.html">DOCS</a>
+  </div>
+  <div class="nav-right">
+    <span class="ca-pill">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="navCA" data-ca data-copy-ca>TBA</span>
+    </span>
+    <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="pumpfun-btn">▸ PUMP.FUN</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <span class="page-eyebrow">◆ LEGAL</span>
+  <h1 class="page-title">TERMS OF <span class="accent">SERVICE.</span></h1>
+  <p class="page-meta">LAST UPDATED: MAY 3, 2026</p>
+</section>
+
+<div class="content">
+
+  <p>Welcome to LOBCLAW LABS. By accessing or using lobclawlabs.xyz ("the platform"), you agree to these Terms of Service ("Terms"). If you don't agree, please don't use the platform.</p>
+
+  <h2 class="section-title">1. The platform</h2>
+
+  <p>LOBCLAW LABS is a free, no-code AI playground. We provide tools to describe, build, deploy, and share AI assistants, agents, tools, and workflows.</p>
+
+  <p>The core platform is <strong>free, with no usage caps</strong>. Some optional features require holding $CLOB tokens (see Section 4).</p>
+
+  <h2 class="section-title">2. Eligibility</h2>
+
+  <p>To use LOBCLAW LABS, you must:</p>
+  <ul>
+    <li>Be at least 18 years old</li>
+    <li>Have legal capacity to enter into a contract</li>
+    <li>Not be located in a sanctioned jurisdiction</li>
+    <li>Comply with all applicable laws in your jurisdiction</li>
+  </ul>
+
+  <h2 class="section-title">3. Acceptable use</h2>
+
+  <p>You agree NOT to use LOBCLAW LABS to build or deploy AIs that:</p>
+  <ul>
+    <li>Generate content that violates law (CSAM, terrorism, fraud)</li>
+    <li>Harass, threaten, or impersonate real people</li>
+    <li>Generate non-consensual sexual imagery</li>
+    <li>Create misinformation about elections or public health</li>
+    <li>Distribute malware or phishing content</li>
+    <li>Violate intellectual property rights</li>
+    <li>Spam, scrape, or attempt to overload our infrastructure</li>
+  </ul>
+
+  <p>We reserve the right to suspend or terminate accounts that violate these rules.</p>
+
+  <h2 class="section-title">4. $CLOB token</h2>
+
+  <div class="callout">
+    <span class="callout-tag">◆ IMPORTANT DISCLAIMER</span>
+    <p>$CLOB is an experimental community token. It is <strong>not</strong> a security, equity, debt, or claim against LOBCLAW LABS or any of its operators. Buying $CLOB is not an investment in the platform.</p>
+  </div>
+
+  <p>By acquiring or holding $CLOB, you acknowledge:</p>
+  <ul>
+    <li>$CLOB has no guaranteed value and prices can drop to zero</li>
+    <li>Past performance does not predict future results</li>
+    <li>Bonding curve launches are extremely volatile</li>
+    <li>You're responsible for tax compliance in your jurisdiction</li>
+    <li>You're responsible for verifying the official CA before buying</li>
+    <li>Smart contract risk exists (Solana, pump.fun, Raydium are third-party protocols)</li>
+  </ul>
+
+  <p><strong>This is not investment advice.</strong> Do your own research. Never buy more than you can afford to lose.</p>
+
+  <h2 class="section-title">5. Your AIs &amp; content</h2>
+
+  <p>You retain ownership of:</p>
+  <ul>
+    <li>AIs you build (configs, prompts, settings)</li>
+    <li>Knowledge sources you upload (your documents stay yours)</li>
+    <li>Outputs your AIs generate</li>
+  </ul>
+
+  <p>You grant us a limited license to:</p>
+  <ul>
+    <li>Host and display your AIs (necessary to operate the platform)</li>
+    <li>Show featured AIs in our community gallery (only if you opt in)</li>
+    <li>Aggregate anonymous statistics about platform usage</li>
+  </ul>
+
+  <p>You're responsible for ensuring you have the rights to upload knowledge sources (e.g., don't upload copyrighted material you don't own).</p>
+
+  <h2 class="section-title">6. Platform availability</h2>
+
+  <p>We aim for high uptime but make no guarantees. The platform is provided <strong>"as is"</strong> and <strong>"as available"</strong>.</p>
+
+  <p>We may:</p>
+  <ul>
+    <li>Update, modify, or discontinue features at any time</li>
+    <li>Suspend service for maintenance with reasonable notice</li>
+    <li>Rate limit or block abusive usage</li>
+    <li>Refuse service for any reason consistent with these Terms</li>
+  </ul>
+
+  <h2 class="section-title">7. Disclaimers</h2>
+
+  <p>LOBCLAW LABS provides AI tools but doesn't guarantee:</p>
+  <ul>
+    <li>AI outputs are accurate, complete, or fit for any purpose</li>
+    <li>AI behavior matches your expectations</li>
+    <li>Models will remain available (we may switch model providers)</li>
+    <li>Specific features will exist forever</li>
+  </ul>
+
+  <p>You're responsible for verifying AI outputs before relying on them, especially for legal, medical, financial, or safety-critical decisions.</p>
+
+  <h2 class="section-title">8. Limitation of liability</h2>
+
+  <p>To the maximum extent permitted by law, LOBCLAW LABS, its operators, and contributors are <strong>not liable</strong> for:</p>
+  <ul>
+    <li>Indirect, incidental, or consequential damages</li>
+    <li>Lost profits, data loss, or business interruption</li>
+    <li>Damages from AI outputs you relied on</li>
+    <li>Damages from $CLOB price fluctuations</li>
+    <li>Damages from third-party services (Solana, pump.fun, etc.)</li>
+  </ul>
+
+  <p>If we are found liable despite the above, total liability is limited to USD $100 or the amount you paid us in the past 12 months (whichever is greater) — though since the platform is free, this typically means $100.</p>
+
+  <h2 class="section-title">9. Indemnification</h2>
+
+  <p>You agree to defend and indemnify LOBCLAW LABS against claims arising from:</p>
+  <ul>
+    <li>Your violation of these Terms</li>
+    <li>Your violation of applicable law</li>
+    <li>AIs you build that cause harm to third parties</li>
+    <li>Content you upload that infringes others' rights</li>
+  </ul>
+
+  <h2 class="section-title">10. Termination</h2>
+
+  <p>You can stop using LOBCLAW LABS anytime by:</p>
+  <ul>
+    <li>Closing your account (your data is deleted within 30 days)</li>
+    <li>Simply not visiting the platform (your account remains, no charges)</li>
+  </ul>
+
+  <p>We can terminate accounts that violate these Terms or pose security risks. Holding $CLOB does not protect against termination for cause.</p>
+
+  <h2 class="section-title">11. Governing law</h2>
+
+  <p>These Terms are governed by the laws of Indonesia. Disputes will be resolved through good-faith discussion first; if unresolved, by binding arbitration.</p>
+
+  <h2 class="section-title">12. Changes</h2>
+
+  <p>We may update these Terms. Material changes will be announced on <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a> and via email at least 14 days before taking effect. Continued use after changes constitutes acceptance.</p>
+
+  <h2 class="section-title">13. Contact</h2>
+
+  <p>Questions about these Terms? Reach us:</p>
+  <ul>
+    <li>Telegram: <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">t.me/lobclawlabs</a></li>
+    <li>X: <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">@LobclawLabs</a></li>
+  </ul>
+
+  <div class="callout cyan">
+    <span class="callout-tag">◆ TLDR</span>
+    <p>Use the platform responsibly. Don't build harmful AIs. $CLOB is risky and not investment advice. We do our best, but no guarantees on uptime or AI accuracy. Your AIs are yours — we just host them.</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 LOBCLAW LABS · 
+  <a href="/">HOME</a> · 
+  <a href="/privacy.html">PRIVACY</a> · 
+  <a href="/whitepaper.html">WHITEPAPER</a> · 
+  <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a> · 
+  <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">TG</a>
+</footer>
+
+<script src="/lobclaw.js" defer></script>
+</body>
+</html>

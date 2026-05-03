@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper — LOBCLAW LABS ($CLOB)</title>
+<meta name="description" content="LOBCLAW LABS Whitepaper v1.0 — A free playground for creating your own AI. $CLOB community asset on Solana. lobclawlabs.xyz">
+
+<!-- Favicons -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FFE156">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A;
+    --bg-2: #111728;
+    --bg-3: #0D1220;
+    --bg-card: #141B2E;
+    --primary: #FF4D6D;
+    --primary-dark: #B8334F;
+    --primary-light: #FF8FA3;
+    --accent: #00F0FF;
+    --highlight: #FFE156;
+    --text: #E8ECF5;
+    --text-dim: #7A8499;
+    --text-mid: #A8B0C0;
+    --border: #1F2538;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  body { line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.15s; }
+  a:hover { opacity: 0.7; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ::selection { background: var(--primary); color: var(--bg); }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 32px;
+    background: rgba(10, 14, 26, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-left {
+    display: flex; gap: 20px; align-items: center;
+  }
+  .nav-brand {
+    color: var(--primary);
+    font-size: 11px;
+  }
+  .nav-brand:hover { opacity: 1; color: var(--primary-light); }
+  .nav-right {
+    display: flex; gap: 8px; align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* CA + pump.fun pill */
+  .ca-pill {
+    display: inline-flex; align-items: center;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ca-pill .ca-label {
+    background: var(--accent); color: var(--bg);
+    padding: 7px 9px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .ca-pill .ca-val {
+    padding: 7px 10px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: color 0.15s;
+    user-select: all;
+  }
+  .ca-pill .ca-val:hover { color: var(--primary); }
+  .ca-pill .ca-val.copied { color: var(--accent); }
+
+  .pumpfun-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: var(--bg);
+    padding: 7px 11px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .pumpfun-btn:hover { transform: translateY(-2px); background: var(--primary-light); opacity: 1; color: var(--bg); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 120px 32px 80px;
+    background: var(--highlight);
+    color: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(10,14,26,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,14,26,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .glitch-pixels { position: absolute; inset: 0; pointer-events: none; }
+  .gp { position: absolute; background: var(--primary); }
+
+  .hero-inner {
+    max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--bg);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--bg);
+  }
+  .hero-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(32px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: var(--bg);
+  }
+  .hero-title .accent { color: var(--primary); }
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bg);
+    max-width: 620px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--bg);
+    letter-spacing: 1px;
+  }
+  .hero-meta span {
+    background: var(--bg); color: var(--highlight);
+    padding: 8px 12px;
+  }
+
+  /* ============ TOC ============ */
+  .toc {
+    background: var(--bg);
+    padding: 60px 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-inner {
+    max-width: 900px; margin: 0 auto;
+    padding-bottom: 60px;
+  }
+  .toc-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+  .toc-list li {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .toc-list li .num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--primary);
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .toc-list li a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .toc-list li a:hover { color: var(--primary); }
+
+  /* ============ CONTENT ============ */
+  .content {
+    background: var(--bg);
+    padding: 60px 32px 100px;
+  }
+  .content-inner {
+    max-width: 900px; margin: 0 auto;
+  }
+
+  section.wp-section {
+    margin-bottom: 64px;
+    padding-top: 24px;
+  }
+  .wp-h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    line-height: 1.3;
+  }
+  .wp-h1 .num {
+    color: var(--text-dim);
+    font-size: 0.7em;
+    margin-right: 12px;
+  }
+  .wp-h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: var(--text);
+    letter-spacing: 0;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .wp-h2::before {
+    content: '◆ ';
+    color: var(--accent);
+  }
+  .wp-h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--highlight);
+    letter-spacing: 1px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  .wp-p {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .wp-p strong { color: var(--accent); font-weight: 700; }
+  .wp-p em { color: var(--text-mid); font-style: italic; }
+  .wp-ul, .wp-ol {
+    margin-bottom: 20px;
+    padding-left: 24px;
+  }
+  .wp-ul li, .wp-ol li {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .wp-ul li::marker { color: var(--primary); }
+  .wp-ol li::marker { color: var(--accent); font-family: 'Press Start 2P', monospace; font-size: 11px; }
+  .wp-ul li b { color: var(--highlight); }
+  .wp-ol li b { color: var(--highlight); }
+
+  /* Callout box */
+  .callout {
+    background: var(--bg-2);
+    border-left: 4px solid var(--primary);
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .callout .callout-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .callout p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .callout.cyan { border-left-color: var(--accent); }
+  .callout.cyan .callout-tag { color: var(--accent); }
+  .callout.yellow { border-left-color: var(--highlight); }
+  .callout.yellow .callout-tag { color: var(--highlight); }
+
+  /* Table */
+  .wp-table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    border: 1px solid var(--border);
+  }
+  .wp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .wp-table th, .wp-table td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .wp-table th {
+    background: var(--bg-2);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--highlight);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .wp-table tr:last-child td { border-bottom: none; }
+  .wp-table td:first-child { color: var(--text); font-weight: 500; }
+  .wp-table td.pct {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--primary);
+  }
+  .wp-table td.muted { color: var(--text-dim); font-size: 12.5px; }
+
+  /* CA inline section */
+  .ca-section {
+    background: var(--bg-2);
+    padding: 32px;
+    margin: 32px 0;
+    border: 1px solid var(--border);
+  }
+  .ca-section .ca-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .ca-row-large {
+    display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap;
+  }
+  .ca-display {
+    flex: 1; min-width: 200px;
+    background: var(--bg);
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: color 0.15s;
+    user-select: all;
+    word-break: break-all;
+  }
+  .ca-display:hover { color: var(--primary); }
+  .ca-display.copied { color: var(--accent); }
+  .ca-action {
+    background: var(--bg); color: var(--text);
+    padding: 0 18px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    transition: background 0.15s, color 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none;
+  }
+  .ca-action:hover { background: var(--primary); color: var(--bg); }
+  .ca-action.pumpfun { background: var(--primary); color: var(--bg); }
+  .ca-action.pumpfun:hover { background: var(--primary-light); }
+
+  .ca-note {
+    margin-top: 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    line-height: 1.7;
+  }
+
+  /* Fair launch banner */
+  .fair-banner {
+    background: var(--bg);
+    border: 2px solid var(--highlight);
+    padding: 24px;
+    margin: 32px 0;
+    display: flex; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .fair-banner .icon {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 32px;
+    color: var(--highlight);
+  }
+  .fair-banner .text {
+    flex: 1; min-width: 240px;
+  }
+  .fair-banner .text strong {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--highlight);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .fair-banner .text span {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Closing */
+  .closing-block {
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--bg-2);
+    margin-top: 48px;
+  }
+  .closing-block .lobster {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .closing-block .tagline {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 2.2vw, 18px);
+    color: var(--primary);
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg-3);
+    padding: 48px 32px 32px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .footer-brand .v {
+    color: var(--text-dim);
+    font-size: 9px;
+    margin-left: 8px;
+  }
+  .footer-links {
+    display: flex; gap: 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+  .footer-bottom {
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 800px) {
+    nav { padding: 12px 16px; }
+    .nav-left { gap: 14px; }
+    .toc-list { grid-template-columns: 1fr; }
+    .hero, .toc, .content, footer { padding-left: 16px; padding-right: 16px; }
+    .ca-section { padding: 20px; }
+    .ca-action { padding: 12px 16px; justify-content: center; flex: 1; }
+    .ca-display { font-size: 12px; padding: 14px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-right .ca-pill .ca-val { font-size: 9px; padding: 7px 8px; }
+    .nav-right .pumpfun-btn { font-size: 7px; padding: 7px 9px; }
+    .nav-left a:not(.nav-brand) { display: none; }
+    .hero-meta span { font-size: 8px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="nav-brand">L<span style="color:var(--primary-light)">O</span>BCLAW</a>
+    <a href="index.html">HOME</a>
+    <a href="#tokenomics">TOKENOMICS</a>
+  </div>
+  <div class="nav-right">
+    <span class="ca-pill">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="navCA" data-ca data-copy-ca>TBA</span>
+    </span>
+    <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="pumpfun-btn">
+      <span>▸</span> PUMP.FUN
+    </a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="glitch-pixels">
+    <span class="gp" style="top:18%;left:8%;width:14px;height:14px;"></span>
+    <span class="gp" style="top:26%;left:88%;width:10px;height:18px;"></span>
+    <span class="gp" style="top:62%;left:6%;width:18px;height:8px;"></span>
+    <span class="gp" style="top:78%;left:92%;width:12px;height:12px;"></span>
+    <span class="gp" style="top:88%;left:24%;width:10px;height:10px;"></span>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-tag">◆ WHITEPAPER · v1.0</span>
+    <h1 class="hero-title">$CLOB <span class="accent">DROP</span></h1>
+    <p class="hero-sub">A free playground for creating your own AI — assistants, agents, tools, and full workflows. <strong style="color:var(--bg);background:var(--primary);padding:2px 6px;">100% fair launch</strong> on Solana via pump.fun.</p>
+    <div class="hero-meta">
+      <span>● MAY 5, 2026</span>
+      <span>20:00 UTC</span>
+      <span>SOLANA · SPL</span>
+      <span>FAIR LAUNCH</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="toc">
+  <div class="toc-inner">
+    <div class="toc-title">◆ TABLE OF CONTENTS</div>
+    <ul class="toc-list">
+      <li><span class="num">01</span><a href="#abstract">Abstract</a></li>
+      <li><span class="num">02</span><a href="#problem">The Problem</a></li>
+      <li><span class="num">03</span><a href="#solution">The Solution</a></li>
+      <li><span class="num">04</span><a href="#token">$CLOB — Community Asset</a></li>
+      <li><span class="num">05</span><a href="#tokenomics">Tokenomics</a></li>
+      <li><span class="num">06</span><a href="#launch">Launch &amp; Roadmap</a></li>
+      <li><span class="num">07</span><a href="#tech">Architecture</a></li>
+      <li><span class="num">08</span><a href="#risks">Risks &amp; Disclosures</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<div class="content">
+  <div class="content-inner">
+
+    <!-- 1. ABSTRACT -->
+    <section class="wp-section" id="abstract">
+      <h2 class="wp-h1"><span class="num">01</span>Abstract</h2>
+      <p class="wp-p"><strong>LOBCLAW LABS</strong> is a free, no-code AI playground that lets anyone build production-ready AI assistants, agents, tools, and workflows by describing them in plain language. No subscriptions, no usage caps, no credit card required.</p>
+      <p class="wp-p"><strong>$CLOB</strong> is the community asset that aligns the platform with its earliest believers and most active builders. It is launched 100% fair via pump.fun on Solana — no team allocation, no pre-mint, no private sale.</p>
+      <p class="wp-p">Holding $CLOB is never required to use the platform. Every feature on the free tier stays free regardless of token holdings. $CLOB exists to coordinate, govern, and reward the community that grows around LOBCLAW LABS.</p>
+
+      <div class="ca-section">
+        <div class="ca-label">◆ CONTRACT ADDRESS</div>
+        <div class="ca-row-large">
+          <div class="ca-display" id="mainCA" data-ca data-copy-ca>TBA</div>
+          <button class="ca-action" data-copy-ca>⧉ COPY</button>
+          <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="ca-action pumpfun">▸ PUMP.FUN</a>
+        </div>
+        <div class="ca-note">CA published at launch · MAY 5, 2026 · 20:00 UTC · Verify only via lobclawlabs.xyz, X, and Telegram</div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section class="wp-section" id="problem">
+      <h2 class="wp-h1"><span class="num">02</span>The Problem</h2>
+      <p class="wp-p">Building useful AI today is gated by three barriers:</p>
+      <ul class="wp-ul">
+        <li><b>Cost</b> — every serious AI tool charges $20–200/month, often per seat, with usage caps that punish experimentation.</li>
+        <li><b>Complexity</b> — building a custom agent requires API keys, prompt engineering, vector databases, hosting, and maintenance — a full developer stack most people will never assemble.</li>
+        <li><b>Lock-in</b> — most platforms own the AIs you build. You cannot export, self-host, or take your work elsewhere.</li>
+      </ul>
+      <div class="callout">
+        <span class="callout-tag">◆ THE RESULT</span>
+        <p>99% of people who would benefit from custom AI never build anything. The remaining 1% are gated by enterprise pricing or technical skill.</p>
+      </div>
+    </section>
+
+    <!-- 3. SOLUTION -->
+    <section class="wp-section" id="solution">
+      <h2 class="wp-h1"><span class="num">03</span>The Solution</h2>
+      <p class="wp-p">LOBCLAW LABS removes all three barriers.</p>
+
+      <h3 class="wp-h2">3.1 Free Forever</h3>
+      <p class="wp-p">The core platform is free with no usage caps, ever. Funded by token economics rather than subscriptions, the platform aligns with users instead of squeezing them.</p>
+
+      <h3 class="wp-h2">3.2 No Code</h3>
+      <p class="wp-p">Describe what you want in one sentence. The meta-AI assembles the right model, prompt, tools, and deployment in under 60 seconds. Refine visually — drag, drop, done.</p>
+
+      <h3 class="wp-h2">3.3 You Own It</h3>
+      <p class="wp-p">Every AI you build can be exported, embedded anywhere, or kept private. Open models. Open data. Your work is yours.</p>
+
+      <h3 class="wp-h2">3.4 Four Build Modes</h3>
+      <ul class="wp-ul">
+        <li><b>AI Assistants</b> — custom chatbots with personality, knowledge, and voice.</li>
+        <li><b>AI Agents</b> — autonomous systems that research, draft, and execute tasks.</li>
+        <li><b>AI Tools</b> — single-purpose utilities (translators, summarizers, classifiers).</li>
+        <li><b>AI Workflows</b> — chained pipelines that fetch, process, decide, and act.</li>
+      </ul>
+    </section>
+
+    <!-- 4. $CLOB -->
+    <section class="wp-section" id="token">
+      <h2 class="wp-h1"><span class="num">04</span>$CLOB — The Community Asset</h2>
+      <p class="wp-p">$CLOB is a community-owned Solana token launched via pump.fun. It is not a security, not equity, and not a claim on revenue. It is a <strong>coordination asset</strong> for the LOBCLAW LABS community.</p>
+
+      <h3 class="wp-h2">4.1 What $CLOB Does</h3>
+      <ul class="wp-ul">
+        <li><b>Builder rewards</b> — top-rated AIs each week earn $CLOB from the community pool.</li>
+        <li><b>Governance</b> — holders vote on new features, model integrations, and treasury allocation.</li>
+        <li><b>Premium showcases</b> — featured placement on the community gallery for projects from active holders.</li>
+        <li><b>Future utility</b> — early access to experimental modes, custom branded sub-domains, and creator monetization tools as they ship.</li>
+      </ul>
+
+      <div class="callout cyan">
+        <span class="callout-tag">◆ IMPORTANT</span>
+        <p>Holding $CLOB is <strong style="color:var(--accent);">never required</strong> to use LOBCLAW LABS. Every feature on the free tier stays free regardless of token holdings. $CLOB only adds optional perks for community participation.</p>
+      </div>
+
+      <h3 class="wp-h2">4.2 Why a Token?</h3>
+      <p class="wp-p">Subscriptions force the platform to optimize against users — more limits, more upsells, more friction. A community asset funds the platform through aligned community participation, not user extraction. The platform wins when builders win.</p>
+    </section>
+
+    <!-- 5. TOKENOMICS -->
+    <section class="wp-section" id="tokenomics">
+      <h2 class="wp-h1"><span class="num">05</span>Tokenomics</h2>
+
+      <div class="fair-banner">
+        <span class="icon">★</span>
+        <div class="text">
+          <strong>100% FAIR LAUNCH</strong>
+          <span>No team allocation. No pre-mint. No private sale. No vesting. Founder buys on the open market like everyone else.</span>
+        </div>
+      </div>
+
+      <h3 class="wp-h2">5.1 Supply &amp; Distribution</h3>
+      <ul class="wp-ul">
+        <li><b>Total Supply:</b> 1,000,000,000 $CLOB (1 billion, fixed)</li>
+        <li><b>Network:</b> Solana (SPL Token)</li>
+        <li><b>Launch venue:</b> pump.fun bonding curve</li>
+        <li><b>Distribution:</b> 100% public — anyone can buy at launch</li>
+      </ul>
+
+      <div class="wp-table-wrap">
+        <table class="wp-table">
+          <thead>
+            <tr><th>Allocation</th><th>%</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Public (pump.fun)</td><td class="pct">100%</td><td class="muted">Open bonding curve. No allocation, no whitelist.</td></tr>
+            <tr><td>Team</td><td class="pct">0%</td><td class="muted">No team tokens. Founder buys on open market.</td></tr>
+            <tr><td>Pre-sale / Private</td><td class="pct">0%</td><td class="muted">No pre-sale. No private round. No insider rounds.</td></tr>
+            <tr><td>Vesting / Cliff</td><td class="pct">0%</td><td class="muted">No vesting schedule. Full circulating supply at launch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="wp-h2">5.2 Post-Graduation Fee Mechanics</h3>
+      <p class="wp-p">Once the token graduates from the pump.fun bonding curve to Raydium, ongoing trading fees are split as follows:</p>
+      <ul class="wp-ul">
+        <li><b>40%</b> — Builder Rewards Pool (distributed weekly to top-rated community AIs)</li>
+        <li><b>30%</b> — Treasury (operations, infra, governance-controlled)</li>
+        <li><b>20%</b> — Buyback &amp; Burn (reduces circulating supply over time)</li>
+        <li><b>10%</b> — Liquidity Provider Rewards</li>
+      </ul>
+
+      <div class="callout yellow">
+        <span class="callout-tag">◆ NOTE</span>
+        <p>The treasury is funded <em>post-launch</em> by community trading activity, not by pre-mint. There is no team or treasury wallet to dump on the market.</p>
+      </div>
+    </section>
+
+    <!-- 6. LAUNCH -->
+    <section class="wp-section" id="launch">
+      <h2 class="wp-h1"><span class="num">06</span>Launch &amp; Roadmap</h2>
+
+      <h3 class="wp-h2">6.1 Launch Details</h3>
+      <ul class="wp-ul">
+        <li><b>Date:</b> Tuesday, May 5, 2026</li>
+        <li><b>Time:</b> 20:00 UTC (03:00 WIB on May 6)</li>
+        <li><b>Platform:</b> pump.fun (Solana)</li>
+        <li><b>Initial liquidity:</b> bonding curve (no manual LP add)</li>
+        <li><b>Contract address:</b> published at launch on lobclawlabs.xyz, X, and Telegram</li>
+      </ul>
+
+      <h3 class="wp-h2">6.2 Anti-Sniper Measures</h3>
+      <p class="wp-p">Contract address is published <strong>simultaneously</strong> across all official channels at launch time. Any CA shared before official release is fake. The team will never DM with an early CA.</p>
+
+      <div class="callout">
+        <span class="callout-tag">◆ STAY SAFE</span>
+        <p>Only trust the CA shown on this page, on lobclawlabs.xyz, on X (<a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">@LobclawLabs</a>), and on Telegram (<a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">t.me/lobclawlabs</a>). Anyone DMing you a CA before launch is a scam.</p>
+      </div>
+
+      <h3 class="wp-h2">6.3 Post-Launch Roadmap</h3>
+      <ol class="wp-ol">
+        <li><b>Week 1</b> — Token live, community gallery launches, first 100 featured AIs.</li>
+        <li><b>Week 2–4</b> — Builder Rewards Pool activates. First weekly distribution.</li>
+        <li><b>Month 2</b> — Governance portal goes live. First community vote on feature priorities.</li>
+        <li><b>Month 3</b> — Token-gated premium showcases for top builders.</li>
+        <li><b>Month 6</b> — Open SDK release. Self-host any LOBCLAW AI. Cross-platform embeds.</li>
+      </ol>
+    </section>
+
+    <!-- 7. TECH -->
+    <section class="wp-section" id="tech">
+      <h2 class="wp-h1"><span class="num">07</span>Architecture</h2>
+      <p class="wp-p">LOBCLAW LABS is built on a transparent, mostly open-source stack:</p>
+      <ul class="wp-ul">
+        <li><b>Frontend:</b> HTML/CSS/JS hosted on Hostinger CDN.</li>
+        <li><b>Backend:</b> Node.js API on Railway with PostgreSQL (Supabase) for builder data.</li>
+        <li><b>AI Layer:</b> Open model routing (Llama, Mixtral, Qwen) plus optional commercial model integrations for premium quality.</li>
+        <li><b>Token:</b> SPL on Solana. Liquidity migrates pump.fun → Raydium upon graduation.</li>
+        <li><b>Governance:</b> Forum-based discussion plus on-chain voting for treasury actions.</li>
+      </ul>
+    </section>
+
+    <!-- 8. RISKS -->
+    <section class="wp-section" id="risks">
+      <h2 class="wp-h1"><span class="num">08</span>Risks &amp; Disclosures</h2>
+      <p class="wp-p">$CLOB is an experimental community token. Buyers should understand the following before participating:</p>
+      <ul class="wp-ul">
+        <li><b>Volatility</b> — bonding curve launches can be highly volatile. Price can move significantly in minutes.</li>
+        <li><b>No revenue claim</b> — $CLOB does not represent equity, profit share, or any legal claim against LOBCLAW LABS or its operators.</li>
+        <li><b>Regulatory uncertainty</b> — token regulations vary by jurisdiction. Buyers are responsible for compliance in their own jurisdiction.</li>
+        <li><b>Smart contract risk</b> — Solana, pump.fun, and Raydium are third-party protocols. Their security and uptime are outside LOBCLAW LABS control.</li>
+        <li><b>Platform independence</b> — the LOBCLAW LABS platform will operate regardless of token price. Token failure does not affect the free platform.</li>
+      </ul>
+      <div class="callout">
+        <span class="callout-tag">◆ DISCLAIMER</span>
+        <p>Never buy more than you can afford to lose. This whitepaper is not investment advice. Do your own research.</p>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <div class="closing-block">
+      <span class="lobster">🦞</span>
+      <div class="tagline">BUILD ANY AI.<br>FREE, FOREVER.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">LOBCLAW LABS<span class="v">WHITEPAPER v1.0</span></div>
+    <div class="footer-links">
+      <a href="index.html">HOME</a>
+      <a href="https://pump.fun" target="_blank" rel="noopener">PUMP.FUN</a>
+      <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">TG</a>
+      <a href="https://github.com/lobclawlabs" target="_blank" rel="noopener">GH</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 LOBCLAW LABS · FREE AI FOR EVERYONE, FOREVER · $CLOB
+  </div>
+</footer>
+
+<!-- Backend integration: auto-syncs CA from /api/ca.php, handles all copy buttons -->
+<script src="lobclaw.js" defer></script>
+
+</body>
+</html>

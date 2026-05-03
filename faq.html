@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — LOBCLAW LABS</title>
+<meta name="description" content="Frequently asked questions about LOBCLAW LABS, $CLOB token, fair launch, and the AI builder platform.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0E1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A; --bg-2: #111728; --bg-3: #0D1220; --bg-card: #141B2E;
+    --primary: #FF4D6D; --primary-light: #FF8FA3;
+    --accent: #00F0FF; --highlight: #FFE156;
+    --text: #E8ECF5; --text-dim: #7A8499; --text-mid: #A8B0C0;
+    --border: #1F2538;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--primary); color: var(--bg); }
+
+  /* Nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(10,14,26,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 1px; gap: 12px; flex-wrap: wrap; }
+  .nav-left, .nav-right { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .nav-brand { color: var(--primary); font-size: 11px; }
+  nav a:hover { color: var(--primary); }
+  .ca-pill { display: inline-flex; align-items: center; background: var(--bg-2); border: 1px solid var(--border); }
+  .ca-pill .ca-label { background: var(--accent); color: var(--bg); padding: 7px 9px; font-size: 8px; }
+  .ca-pill .ca-val { padding: 7px 10px; color: var(--text); font-size: 10px; cursor: pointer; user-select: all; }
+  .ca-pill .ca-val:hover { color: var(--primary); }
+  .ca-pill .ca-val.copied { color: var(--accent); }
+  .pumpfun-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: var(--bg); padding: 7px 11px; font-size: 8px; }
+  .pumpfun-btn:hover { background: var(--primary-light); }
+
+  /* Hero */
+  .page-hero { padding: 110px 24px 60px; max-width: 900px; margin: 0 auto; text-align: center; }
+  .page-eyebrow { display: inline-block; font-family: 'Press Start 2P', monospace; font-size: 9px; color: var(--accent); letter-spacing: 2px; margin-bottom: 16px; padding: 6px 10px; border: 1px solid var(--accent); }
+  .page-title { font-family: 'Press Start 2P', monospace; font-size: clamp(32px, 6vw, 64px); color: var(--text); line-height: 1.1; margin-bottom: 16px; letter-spacing: -1px; }
+  .page-title .accent { color: var(--primary); }
+  .page-sub { font-size: 16px; color: var(--text-dim); max-width: 560px; margin: 0 auto; }
+
+  /* Content */
+  .content { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  .faq-section { margin-bottom: 48px; }
+  .faq-section-title { font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--highlight); letter-spacing: 1.5px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+  .faq-item { background: var(--bg-card); border-left: 3px solid var(--border); margin-bottom: 12px; overflow: hidden; transition: border-color 0.15s; }
+  .faq-item:hover, .faq-item.open { border-left-color: var(--primary); }
+  .faq-q { width: 100%; padding: 18px 20px; background: none; border: none; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-q::after { content: '+'; font-family: 'Press Start 2P', monospace; color: var(--accent); font-size: 16px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item.open .faq-q::after { content: '-'; }
+  .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s, padding 0.3s; color: var(--text-mid); font-size: 13.5px; line-height: 1.75; }
+  .faq-item.open .faq-a { padding: 0 20px 18px; max-height: 600px; }
+  .faq-a strong { color: var(--accent); }
+  .faq-a a { color: var(--primary); border-bottom: 1px dashed var(--primary); }
+  .faq-a code { background: var(--bg); padding: 2px 6px; font-size: 12px; color: var(--highlight); }
+
+  /* Footer */
+  footer { background: var(--bg-3); padding: 32px; border-top: 1px solid var(--border); text-align: center; font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--text-dim); letter-spacing: 1px; }
+  footer a { margin: 0 8px; }
+  footer a:hover { color: var(--primary); }
+
+  @media (max-width: 700px) {
+    nav { padding: 12px 14px; }
+    .nav-left a:not(.nav-brand) { display: none; }
+    .nav-right .ca-pill .ca-val { font-size: 9px; padding: 7px 8px; }
+    .nav-right .pumpfun-btn { font-size: 7px; padding: 7px 9px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-brand">L<span style="color:var(--primary-light)">O</span>BCLAW</a>
+    <a href="/">HOME</a>
+    <a href="/build.html">BUILD</a>
+    <a href="/whitepaper.html">WHITEPAPER</a>
+    <a href="/docs.html">DOCS</a>
+  </div>
+  <div class="nav-right">
+    <span class="ca-pill">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="navCA" data-ca data-copy-ca>TBA</span>
+    </span>
+    <a href="https://pump.fun" data-pumpfun target="_blank" rel="noopener" class="pumpfun-btn">▸ PUMP.FUN</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <span class="page-eyebrow">◆ HELP CENTER</span>
+  <h1 class="page-title">FREQUENTLY<br>ASKED <span class="accent">QUESTIONS.</span></h1>
+  <p class="page-sub">Everything you need to know about LOBCLAW LABS, $CLOB, and the fair launch.</p>
+</section>
+
+<div class="content">
+
+  <!-- PLATFORM -->
+  <div class="faq-section">
+    <h2 class="faq-section-title">◆ PLATFORM</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">What is LOBCLAW LABS?</button>
+      <div class="faq-a">
+        <p>LOBCLAW LABS is a free, no-code AI playground. You describe what you want — an assistant, agent, tool, or workflow — and we build it for you in under 60 seconds. No coding, no setup, no usage caps. <strong>Free, forever.</strong></p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Is it really free?</button>
+      <div class="faq-a">
+        <p>Yes. The core platform stays free with no usage caps. We're funded by token economics ($CLOB community asset) instead of subscriptions, which means the platform is incentivized to grow with users — not extract from them.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Do I need $CLOB to use the platform?</button>
+      <div class="faq-a">
+        <p><strong>No.</strong> Holding $CLOB is never required. Every feature on the free tier stays free regardless of token holdings. $CLOB only adds optional perks like governance voting, premium showcase placement, and builder rewards.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What can I build with LOBCLAW LABS?</button>
+      <div class="faq-a">
+        <p>Four types of AIs:</p>
+        <p>• <strong>Assistants</strong> — chatbots with personality, knowledge, and voice<br>
+        • <strong>Agents</strong> — autonomous systems that research, draft, and execute tasks<br>
+        • <strong>Tools</strong> — single-purpose utilities like translators or summarizers<br>
+        • <strong>Workflows</strong> — chained pipelines that fetch, process, decide, and act</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">When does the full builder launch?</button>
+      <div class="faq-a">
+        <p>The full builder launches alongside $CLOB on <strong>May 5, 2026 at 20:00 UTC</strong>. Join the <a href="/build.html">waitlist</a> to get early access.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I export or self-host my AIs?</button>
+      <div class="faq-a">
+        <p>Yes. Every AI you build can be exported as JSON config, embedded anywhere via iframe or API, or kept private. The SDK launches Month 6 post-launch — you'll be able to self-host any LOBCLAW AI on your own infrastructure.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- $CLOB TOKEN -->
+  <div class="faq-section">
+    <h2 class="faq-section-title">◆ $CLOB TOKEN</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">What is $CLOB?</button>
+      <div class="faq-a">
+        <p>$CLOB is the community asset for LOBCLAW LABS. It's a Solana SPL token launched 100% fairly via pump.fun — no team allocation, no pre-mint, no private sale.</p>
+        <p>It's <strong>not</strong> a security, equity, or claim on revenue. It's a coordination asset for the community.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">When and where does $CLOB launch?</button>
+      <div class="faq-a">
+        <p><strong>Date:</strong> Tuesday, May 5, 2026<br>
+        <strong>Time:</strong> 20:00 UTC (03:00 WIB on May 6)<br>
+        <strong>Platform:</strong> pump.fun on Solana<br>
+        <strong>Initial liquidity:</strong> bonding curve (no manual LP add)</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What's the contract address?</button>
+      <div class="faq-a">
+        <p>The CA is currently <code>TBA</code>. It will be published <strong>simultaneously</strong> across all official channels at launch time:</p>
+        <p>• This website (<a href="/">lobclawlabs.xyz</a>)<br>
+        • <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X / Twitter @LobclawLabs</a><br>
+        • <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">Telegram t.me/lobclawlabs</a></p>
+        <p><strong>Any CA shared before official release is fake.</strong> The team will never DM with an early CA.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What's the supply and distribution?</button>
+      <div class="faq-a">
+        <p><strong>Total supply:</strong> 1,000,000,000 $CLOB (fixed)<br>
+        <strong>Distribution:</strong> 100% public via pump.fun bonding curve</p>
+        <p>• 0% team allocation<br>
+        • 0% pre-mint<br>
+        • 0% private sale<br>
+        • 0% vesting</p>
+        <p>Founder buys on the open market like everyone else.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How do trading fees work?</button>
+      <div class="faq-a">
+        <p>After the token graduates from pump.fun bonding curve to Raydium, ongoing trading fees are split:</p>
+        <p>• <strong>40%</strong> — Builder Rewards Pool (weekly distribution)<br>
+        • <strong>30%</strong> — Treasury (operations, governance-controlled)<br>
+        • <strong>20%</strong> — Buyback &amp; Burn<br>
+        • <strong>10%</strong> — Liquidity Provider Rewards</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What does "fair launch" mean?</button>
+      <div class="faq-a">
+        <p>Fair launch means everyone has equal access at launch:</p>
+        <p>• No team holds tokens before public<br>
+        • No private sale to insiders<br>
+        • No pre-mint allocations<br>
+        • No vesting schedules to dump on retail<br>
+        • Founder buys on open market like anyone else</p>
+        <p>What you see at launch is the full circulating supply.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL -->
+  <div class="faq-section">
+    <h2 class="faq-section-title">◆ TECHNICAL</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">What stack is LOBCLAW LABS built on?</button>
+      <div class="faq-a">
+        <p>• <strong>Frontend:</strong> HTML/CSS/JS<br>
+        • <strong>Backend:</strong> PHP/Node.js with PostgreSQL<br>
+        • <strong>AI Layer:</strong> Open model routing (Llama, Mixtral, Qwen) + premium models<br>
+        • <strong>Token:</strong> SPL on Solana (pump.fun → Raydium)<br>
+        • <strong>Governance:</strong> On-chain voting + community forum</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Which AI models do you use?</button>
+      <div class="faq-a">
+        <p>We route to the best open model for each task: Llama 3, Mixtral, Qwen, and others. For premium quality on specific use cases, we also support optional integrations with commercial models like Claude and GPT.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Where can I find the source code?</button>
+      <div class="faq-a">
+        <p>Open-source components are at <a href="https://github.com/lobclawlabs" target="_blank" rel="noopener">github.com/lobclawlabs</a>. The full SDK and self-host tools open-source at Month 6 post-launch.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Do you store my data?</button>
+      <div class="faq-a">
+        <p>We store the minimum needed for the platform to work: your AI configs, account info, and usage logs for fraud prevention. All AIs you build are yours — exportable, deletable, and never sold to third parties. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="faq-section">
+    <h2 class="faq-section-title">◆ SAFETY &amp; RISKS</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">Is buying $CLOB risky?</button>
+      <div class="faq-a">
+        <p>Yes. $CLOB is an experimental community token. Bonding curve launches can be highly volatile — price can move significantly in minutes.</p>
+        <p><strong>Never buy more than you can afford to lose.</strong> This is not investment advice. Do your own research.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How do I avoid scams?</button>
+      <div class="faq-a">
+        <p>• <strong>Only trust official channels:</strong> this site, <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">@LobclawLabs</a>, <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">t.me/lobclawlabs</a><br>
+        • The team will <strong>NEVER DM you</strong> with an early CA<br>
+        • Any CA shared before launch time is fake<br>
+        • Verify the CA matches across all 3 official channels before buying</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What if the token fails — does the platform shut down?</button>
+      <div class="faq-a">
+        <p><strong>No.</strong> The LOBCLAW LABS platform operates independently of token price. Token failure does not affect the free platform. We built it to stay free regardless of market conditions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div class="faq-section">
+    <h2 class="faq-section-title">◆ COMMUNITY</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">Where can I follow updates?</button>
+      <div class="faq-a">
+        <p>• <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X / Twitter @LobclawLabs</a> — daily updates, launch alerts<br>
+        • <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">Telegram t.me/lobclawlabs</a> — community chat<br>
+        • <a href="https://github.com/lobclawlabs" target="_blank" rel="noopener">GitHub github.com/lobclawlabs</a> — code &amp; releases</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How do I get featured in the community gallery?</button>
+      <div class="faq-a">
+        <p>The community gallery launches Week 1 post-launch. Top-rated AIs each week earn featured placement and $CLOB rewards from the Builder Rewards Pool. Just build something cool.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I contribute to the project?</button>
+      <div class="faq-a">
+        <p>Yes! Once we open-source post-launch, we welcome PRs, feature suggestions, and community-built integrations. Join the <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">Telegram</a> and say hi.</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center; margin-top: 40px; color: var(--text-dim); font-size: 13px;">
+    Didn't find your answer? <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener" style="color: var(--primary); border-bottom: 1px dashed var(--primary);">Ask in our Telegram</a>.
+  </p>
+
+</div>
+
+<footer>
+  © 2026 LOBCLAW LABS · 
+  <a href="/">HOME</a> · 
+  <a href="/whitepaper.html">WHITEPAPER</a> · 
+  <a href="/docs.html">DOCS</a> · 
+  <a href="https://x.com/LobclawLabs" target="_blank" rel="noopener">X</a> · 
+  <a href="https://t.me/lobclawlabs" target="_blank" rel="noopener">TG</a>
+</footer>
+
+<script>
+  // Accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+  // Open first item of first section by default
+  const firstItem = document.querySelector('.faq-item');
+  if (firstItem) firstItem.classList.add('open');
+</script>
+
+<script src="/lobclaw.js" defer></script>
+</body>
+</html>
